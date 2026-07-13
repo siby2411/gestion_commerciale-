@@ -33,8 +33,8 @@ $stmt_entete->execute();
 $document = $stmt_entete->get_result()->fetch_assoc();
 
 // Récupérer les détails/lignes du document
-$sql_details = "SELECT p.code_produit, p.designation, df.quantite, df.prix_vente, df.sous_total
-                FROM details_facture df
+$sql_details = "SELECT p.code_produit, p.designation, df.quantite, df.prix_unitaire, df.sous_total
+                FROM lignes_facture df
                 JOIN produits p ON df.id_produit = p.id_produit
                 WHERE df.id_facture = ?";
 $stmt_details = $conn->prepare($sql_details);

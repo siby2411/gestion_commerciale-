@@ -42,7 +42,7 @@ $sql_perf = "
     SELECT
         v.nom AS nom_vendeur,
         COUNT(f.id_facture) AS nombre_documents,
-        SUM(CASE WHEN f.type_document IN ('FACTURE', 'BL') THEN f.total_facture ELSE 0 END) AS chiffre_affaires_reels
+        SUM(CASE WHEN f.type_document IN ('FACTURE', 'BL') THEN f.total ELSE 0 END) AS chiffre_affaires_reels
     FROM vendeurs v
     JOIN factures f ON v.id_vendeur = f.id_vendeur
     WHERE 
@@ -78,9 +78,9 @@ $sql_top = "
         p.code_produit,
         p.designation,
         SUM(df.quantite) AS total_quantite_vendue,
-        SUM(df.quantite * df.prix_vente) AS total_montant_produit
+        SUM(df.quantite * df.prix_unitaire) AS total_montant_produit
     FROM produits p
-    JOIN details_facture df ON p.id_produit = df.id_produit
+    JOIN lignes_facture df ON p.id_produit = df.id_produit
     JOIN factures f ON df.id_facture = f.id_facture
     WHERE 
         f.type_document IN ('FACTURE', 'BL') AND
