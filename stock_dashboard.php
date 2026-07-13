@@ -36,7 +36,7 @@ if ($result_appro) {
 
 // 3. Calculer le total des Ventes/BL (Sorties)
 $sql_vente = "SELECT df.id_produit, SUM(df.quantite) as total_vente
-              FROM details_facture df
+              FROM lignes_facture df
               JOIN factures f ON df.id_facture = f.id_facture
               WHERE f.type_document IN ('FACTURE', 'BL')
               GROUP BY df.id_produit";
